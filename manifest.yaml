@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: orbidlegal
+name: cross-border-legal-benchmark
+label:
+  en_US: Orbid Cross-Border Legal Benchmark
+description:
+  en_US: Query Orbid Legal's free, read-only 2026 Cross-Border Legal Benchmark for 8 jurisdictions (entity capital, EOR caps, severance, data breach clocks) and institutional arbitration fee schedules (ICC, SIAC, HKIAC, DIS). Not legal advice.
+icon: icon.svg
+tags:
+  - business
+  - utilities
+resource:
+  memory: 134217728
+  permission: {}
+plugins:
+  tools:
+    - provider/orbid_legal.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.16.0
+created_at: 2026-12-26T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/orbidlegal/dify-plugin-cross-border-legal
+contact: founders@orbidlegal.com
+verified: false
+network:
+  domains:
+    - orbidlegal.com

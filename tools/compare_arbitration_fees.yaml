@@ -1,0 +1,28 @@
+identity:
+  name: compare_arbitration_fees
+  author: orbidlegal
+  label:
+    en_US: Compare arbitration fees
+description:
+  human:
+    en_US: Compare ICC, SIAC, HKIAC, and DIS institutional arbitration fee schedules from the live 2026 Orbid Legal benchmark.
+  llm: >-
+    Fetch and compare institutional arbitration fee schedules (ICC, SIAC, HKIAC, DIS) from Orbid Legal's
+    live, read-only 2026 Cross-Border Legal Benchmark. Returns filing fees, sole arbitrator totals,
+    three-arbitrator tribunal totals (in USD at the benchmark dispute amount, typically USD 1,000,000),
+    expedited procedure notes, and China interim measures eligibility. Leave `institutions` empty or set
+    to `all` to compare all four institutions, or pass a comma-separated subset such as `icc,siac`.
+    Informational only; not legal advice.
+parameters:
+  - name: institutions
+    type: string
+    required: false
+    label:
+      en_US: Institutions (optional)
+    human_description:
+      en_US: Comma-separated list of institutions to compare (icc, siac, hkiac, dis). Leave empty or enter "all" to compare all four.
+    llm_description: 'Optional comma-separated filter from: icc, siac, hkiac, dis. Omit or pass "all" to return all four schedules.'
+    form: llm
+extra:
+  python:
+    source: tools/compare_arbitration_fees.py

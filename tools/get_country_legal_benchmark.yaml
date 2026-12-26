@@ -1,0 +1,53 @@
+identity:
+  name: get_country_legal_benchmark
+  author: orbidlegal
+  label:
+    en_US: Get country legal benchmark
+description:
+  human:
+    en_US: Query entity minimum capital baselines, EOR duration caps, 5-year redundancy severance, key statutes, primary regulatory sources, and data breach notification clocks for one of 8 jurisdictions.
+  llm: >-
+    Fetch Orbid Legal's live, read-only 2026 Cross-Border Legal Benchmark for ONE jurisdiction:
+    germany, singapore, thailand, vietnam, indonesia, malaysia, philippines, or united-states.
+    Returns structured JSON (plus a Markdown summary) covering minimum entity capital baselines,
+    maximum EOR duration (if capped), whether core roles are restricted under EOR, 5-year redundancy
+    severance months, key statutes, primary regulatory source links, and data breach notification clocks
+    (when published for that jurisdiction in the live dataset). Informational only; not legal advice.
+parameters:
+  - name: country
+    type: select
+    required: true
+    label:
+      en_US: Jurisdiction
+    human_description:
+      en_US: Select one of the 8 supported jurisdictions from the 2026 benchmark.
+    llm_description: 'Jurisdiction slug to query. Supported values: germany, singapore, thailand, vietnam, indonesia, malaysia, philippines, united-states.'
+    form: llm
+    options:
+      - value: germany
+        label:
+          en_US: Germany
+      - value: singapore
+        label:
+          en_US: Singapore
+      - value: thailand
+        label:
+          en_US: Thailand
+      - value: vietnam
+        label:
+          en_US: Vietnam
+      - value: indonesia
+        label:
+          en_US: Indonesia
+      - value: malaysia
+        label:
+          en_US: Malaysia
+      - value: philippines
+        label:
+          en_US: Philippines
+      - value: united-states
+        label:
+          en_US: United States
+extra:
+  python:
+    source: tools/get_country_legal_benchmark.py

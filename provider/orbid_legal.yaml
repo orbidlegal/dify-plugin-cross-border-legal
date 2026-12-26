@@ -1,0 +1,17 @@
+identity:
+  author: orbidlegal
+  name: cross-border-legal-benchmark
+  label:
+    en_US: Orbid Cross-Border Legal Benchmark
+  description:
+    en_US: Read-only, no-API-key lookup against Orbid Legal's public 2026 Cross-Border Legal Benchmark JSON API (8 jurisdictions and 4 arbitration institutions). Informational only; not legal advice.
+  icon: icon.svg
+  tags:
+    - business
+    - utilities
+tools:
+  - tools/get_country_legal_benchmark.yaml
+  - tools/compare_arbitration_fees.yaml
+extra:
+  python:
+    source: provider/orbid_legal.py
